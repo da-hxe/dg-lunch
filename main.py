@@ -50,15 +50,11 @@ st.subheader("🍴 오늘의 급식 메뉴")
 
 for i, menu in enumerate(menus):
 
-    # 메뉴 사진, 이름, 버튼을 배치할 공간 만들기
     col1, col2, col3, col4 = st.columns([1, 2.5, 1, 1])
 
     with col1:
         # 메뉴 사진 표시
-        st.image(
-            menu_images[menu],
-            width=75
-        )
+        st.image(menu_images[menu], width=75)
 
     with col2:
         # 메뉴 이름 표시
@@ -86,64 +82,65 @@ for i, menu in enumerate(menus):
 
 st.divider()
 
-# 인기 메뉴와 비인기 메뉴를 저장할 리스트
-popular_menus = []
-unpopular_menus = []
+# 각 메뉴의 좋아요와 싫어요 차이 계산
+vote_differences = {}
 
-# 각 메뉴의 좋아요와 싫어요 수 비교
 for menu in menus:
-
     like = st.session_state.votes[menu]["like"]
     dislike = st.session_state.votes[menu]["dislike"]
 
-    # 좋아요가 더 많으면 인기 메뉴
-    if like > dislike:
-        popular_menus.append(menu)
+    vote_differences[menu] = like - dislike
 
-    # 싫어요가 더 많으면 비인기 메뉴
-    elif dislike > like:
-        unpopular_menus.append(menu)
+# 오늘의 인기 메뉴 찾기
+popular_menu = max(
+    menus,
+    key=lambda menu: vote_differences[menu]
+)
 
-# 오늘의 인기 메뉴 출력
+# 오늘의 비인기 메뉴 찾기
+unpopular_menu = min(
+    menus,
+    key=lambda menu: vote_differences[menu]
+)
+
+# 인기 메뉴 출력
 st.subheader("🏆 오늘의 인기 메뉴")
 
-if popular_menus:
-    for menu in popular_menus:
+if vote_differences[popular_menu] > 0:
 
-        like = st.session_state.votes[menu]["like"]
-        dislike = st.session_state.votes[menu]["dislike"]
+    col1, col2 = st.columns([1, 4])
 
-        col1, col2 = st.columns([1, 4])
+    with col1:
+        st.image(menu_images[popular_menu], width=75)
 
-        with col1:
-            st.image(menu_images[menu], width=65)
-
-        with col2:
-            st.write(f"❤️ **{menu}**")
-            st.caption(f"좋아요 {like}표 / 싫어요 {dislike}표")
+    with col2:
+        st.write(f"❤️ **{popular_menu}**")
+        st.caption(
+            f"좋아요 {st.session_state.votes[popular_menu]['like']}표 / "
+            f"싫어요 {st.session_state.votes[popular_menu]['dislike']}표"
+        )
 
 else:
     st.write("아직 인기 메뉴가 없어요!")
 
 st.divider()
 
-# 오늘의 비인기 메뉴 출력
+# 비인기 메뉴 출력
 st.subheader("💔 오늘의 비인기 메뉴")
 
-if unpopular_menus:
-    for menu in unpopular_menus:
+if vote_differences[unpopular_menu] < 0:
 
-        like = st.session_state.votes[menu]["like"]
-        dislike = st.session_state.votes[menu]["dislike"]
+    col1, col2 = st.columns([1, 4])
 
-        col1, col2 = st.columns([1, 4])
+    with col1:
+        st.image(menu_images[unpopular_menu], width=75)
 
-        with col1:
-            st.image(menu_images[menu], width=65)
-
-        with col2:
-            st.write(f"💔 **{menu}**")
-            st.caption(f"좋아요 {like}표 / 싫어요 {dislike}표")
+    with col2:
+        st.write(f"💔 **{unpopular_menu}**")
+        st.caption(
+            f"좋아요 {st.session_state.votes[unpopular_menu]['like']}표 / "
+            f"싫어요 {st.session_state.votes[unpopular_menu]['dislike']}표"
+        )
 
 else:
     st.write("아직 비인기 메뉴가 없어요!")
