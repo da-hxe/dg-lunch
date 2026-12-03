@@ -27,7 +27,18 @@ menus = [
     "배추김치"
 ]
 
-# 투표 수 초기화
+# 메뉴별 이미지 주소
+menu_images = {
+    "친환경잡곡밥": "https://greatsong.github.io/screens/meal/d/c53d23e437.webp",
+    "꿀호떡": "https://greatsong.github.io/screens/meal/d/59b516dc57.webp",
+    "설렁탕": "https://greatsong.github.io/screens/meal/d/5e8289afa5.webp",
+    "고등어무조림": "https://greatsong.github.io/screens/meal/d/99642e7234.webp",
+    "시금치나물": "https://greatsong.github.io/screens/meal/d/84e0a53dd7.webp",
+    "미트볼데리야끼볶음": "https://greatsong.github.io/screens/meal/d/9a1ecd6e01.webp",
+    "배추김치": "https://greatsong.github.io/screens/meal/d/5c64fa15e3.webp"
+}
+
+# 좋아요와 싫어요 수 초기화
 if "votes" not in st.session_state:
     st.session_state.votes = {
         menu: {"like": 0, "dislike": 0}
@@ -39,12 +50,21 @@ st.subheader("🍴 오늘의 급식 메뉴")
 
 for i, menu in enumerate(menus):
 
-    col1, col2, col3 = st.columns([3, 1, 1])
+    # 메뉴 사진, 이름, 버튼을 배치할 공간 만들기
+    col1, col2, col3, col4 = st.columns([1, 2.5, 1, 1])
 
     with col1:
-        st.write(f"**{menu}**")
+        # 메뉴 사진 표시
+        st.image(
+            menu_images[menu],
+            width=75
+        )
 
     with col2:
+        # 메뉴 이름 표시
+        st.write(f"**{menu}**")
+
+    with col3:
         # 좋아요 버튼
         if st.button(
             f"❤️ {st.session_state.votes[menu]['like']}",
@@ -54,7 +74,7 @@ for i, menu in enumerate(menus):
             st.session_state.votes[menu]["like"] += 1
             st.rerun()
 
-    with col3:
+    with col4:
         # 싫어요 버튼
         if st.button(
             f"💔 {st.session_state.votes[menu]['dislike']}",
@@ -89,11 +109,19 @@ st.subheader("🏆 오늘의 인기 메뉴")
 
 if popular_menus:
     for menu in popular_menus:
+
         like = st.session_state.votes[menu]["like"]
         dislike = st.session_state.votes[menu]["dislike"]
 
-        st.write(f"❤️ **{menu}**")
-        st.caption(f"좋아요 {like}표 / 싫어요 {dislike}표")
+        col1, col2 = st.columns([1, 4])
+
+        with col1:
+            st.image(menu_images[menu], width=65)
+
+        with col2:
+            st.write(f"❤️ **{menu}**")
+            st.caption(f"좋아요 {like}표 / 싫어요 {dislike}표")
+
 else:
     st.write("아직 인기 메뉴가 없어요!")
 
@@ -104,11 +132,19 @@ st.subheader("💔 오늘의 비인기 메뉴")
 
 if unpopular_menus:
     for menu in unpopular_menus:
+
         like = st.session_state.votes[menu]["like"]
         dislike = st.session_state.votes[menu]["dislike"]
 
-        st.write(f"💔 **{menu}**")
-        st.caption(f"좋아요 {like}표 / 싫어요 {dislike}표")
+        col1, col2 = st.columns([1, 4])
+
+        with col1:
+            st.image(menu_images[menu], width=65)
+
+        with col2:
+            st.write(f"💔 **{menu}**")
+            st.caption(f"좋아요 {like}표 / 싫어요 {dislike}표")
+
 else:
     st.write("아직 비인기 메뉴가 없어요!")
 
@@ -124,4 +160,3 @@ for menu in menus:
 
     st.write(f"**{menu}**")
     st.write(f"❤️ 좋아요 {like}표 | 💔 싫어요 {dislike}표")
-
