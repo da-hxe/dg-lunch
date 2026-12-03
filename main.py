@@ -157,3 +157,79 @@ for menu in menus:
 
     st.write(f"**{menu}**")
     st.write(f"❤️ 좋아요 {like}표 | 💔 싫어요 {dislike}표")
+
+
+# 빈티지 레스토랑 디자인 CSS
+st.markdown("""
+<style>
+
+/* 전체 배경 */
+.stApp {
+    background-color: #241715;
+    color: #f5e6ca;
+    font-family: Georgia, serif;
+}
+
+/* 메인 콘텐츠 */
+.block-container {
+    max-width: 850px;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+/* 제목 */
+h1 {
+    color: #f3d9a4 !important;
+    text-align: center;
+    font-family: Georgia, serif;
+    letter-spacing: 3px;
+    border-bottom: 3px double #b58a55;
+    padding-bottom: 20px;
+}
+
+h2, h3 {
+    color: #e7c18a !important;
+    font-family: Georgia, serif;
+}
+
+/* 일반 글씨 */
+p, label {
+    color: #f5e6ca !important;
+}
+
+/* 버튼 */
+.stButton > button {
+    background-color: #702d2b;
+    color: #fff0d5;
+    border: 1px solid #c49a62;
+    border-radius: 5px;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+/* 버튼에 마우스를 올렸을 때 */
+.stButton > button:hover {
+    background-color: #a3483c;
+    color: white;
+    border: 1px solid #f3d9a4;
+}
+
+/* 구분선 */
+hr {
+    border-color: #9b754b;
+}
+
+/* 이미지 모서리 */
+.stImage img {
+    border: 2px solid #b58a55;
+    border-radius: 5px;
+}
+
+/* 안내 문구 */
+.stCaption {
+    color: #cdbb9e !important;
+}
+
+</style>
+""", unsafe_allow_html=True)
