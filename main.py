@@ -27,14 +27,14 @@ menus = [
     "배추김치"
 ]
 
-# 좋아요와 싫어요 수 초기화
+# 투표 수 초기화
 if "votes" not in st.session_state:
     st.session_state.votes = {
         menu: {"like": 0, "dislike": 0}
         for menu in menus
     }
 
-# 메뉴 목록 출력
+# 급식 메뉴와 투표 버튼 출력
 st.subheader("🍴 오늘의 급식 메뉴")
 
 for i, menu in enumerate(menus):
@@ -66,41 +66,51 @@ for i, menu in enumerate(menus):
 
 st.divider()
 
-# 좋아요가 가장 많은 메뉴 표시
+# 인기 메뉴와 비인기 메뉴를 저장할 리스트
+popular_menus = []
+unpopular_menus = []
+
+# 각 메뉴의 좋아요와 싫어요 수 비교
+for menu in menus:
+
+    like = st.session_state.votes[menu]["like"]
+    dislike = st.session_state.votes[menu]["dislike"]
+
+    # 좋아요가 더 많으면 인기 메뉴
+    if like > dislike:
+        popular_menus.append(menu)
+
+    # 싫어요가 더 많으면 비인기 메뉴
+    elif dislike > like:
+        unpopular_menus.append(menu)
+
+# 오늘의 인기 메뉴 출력
 st.subheader("🏆 오늘의 인기 메뉴")
 
-max_likes = max(
-    st.session_state.votes[m]["like"] for m in menus
-)
+if popular_menus:
+    for menu in popular_menus:
+        like = st.session_state.votes[menu]["like"]
+        dislike = st.session_state.votes[menu]["dislike"]
 
-if max_likes == 0:
-    st.write("아직 좋아요를 받은 메뉴가 없어요!")
+        st.write(f"❤️ **{menu}**")
+        st.caption(f"좋아요 {like}표 / 싫어요 {dislike}표")
 else:
-    for menu in menus:
-        if st.session_state.votes[menu]["like"] == max_likes:
-            st.write(
-                f"❤️ {menu} "
-                f"({max_likes}표)"
-            )
+    st.write("아직 인기 메뉴가 없어요!")
 
 st.divider()
 
-# 싫어요가 가장 많은 메뉴 표시
+# 오늘의 비인기 메뉴 출력
 st.subheader("💔 오늘의 비인기 메뉴")
 
-max_dislikes = max(
-    st.session_state.votes[m]["dislike"] for m in menus
-)
+if unpopular_menus:
+    for menu in unpopular_menus:
+        like = st.session_state.votes[menu]["like"]
+        dislike = st.session_state.votes[menu]["dislike"]
 
-if max_dislikes == 0:
-    st.write("아직 싫어요를 받은 메뉴가 없어요!")
+        st.write(f"💔 **{menu}**")
+        st.caption(f"좋아요 {like}표 / 싫어요 {dislike}표")
 else:
-    for menu in menus:
-        if st.session_state.votes[menu]["dislike"] == max_dislikes:
-            st.write(
-                f"💔 {menu} "
-                f"({max_dislikes}표)"
-            )
+    st.write("아직 비인기 메뉴가 없어요!")
 
 st.divider()
 
@@ -108,8 +118,10 @@ st.divider()
 st.subheader("📊 전체 투표 현황")
 
 for menu in menus:
+
     like = st.session_state.votes[menu]["like"]
     dislike = st.session_state.votes[menu]["dislike"]
 
     st.write(f"**{menu}**")
-    st.write(f"❤️ 좋아요 {like}개 | 💔 싫어요 {dislike}개")
+    st.write(f"❤️ 좋아요 {like}표 | 💔 싫어요 {dislike}표")
+
