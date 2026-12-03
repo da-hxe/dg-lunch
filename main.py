@@ -12,7 +12,7 @@ st.set_page_config(
 st.title("💗 두근두근 급식실")
 st.subheader("12월 3일 (목) 점심 메뉴 🍽️")
 
-st.write("오늘 가장 마음에 드는 메뉴에 좋아요 또는 싫어요를 눌러 보세요!")
+st.write("마음에 드는 메뉴에 좋아요 또는 싫어요를 눌러 보세요!")
 
 st.divider()
 
@@ -27,31 +27,18 @@ menus = [
     "배추김치"
 ]
 
-# 좋아요와 싫어요 수를 처음에 0으로 설정
+# 좋아요와 싫어요 수 초기화
 if "votes" not in st.session_state:
     st.session_state.votes = {
         menu: {"like": 0, "dislike": 0}
         for menu in menus
     }
 
-# 메뉴 정렬
-# 좋아요가 많고 싫어요가 적은 메뉴가 위로 올라감
-sorted_menus = sorted(
-    enumerate(menus),
-    key=lambda item: (
-        -st.session_state.votes[item[1]]["like"],
-        st.session_state.votes[item[1]]["dislike"],
-        item[0]
-    )
-)
-
-# 투표 안내
+# 메뉴 목록 출력
 st.subheader("🍴 오늘의 급식 메뉴")
 
-# 정렬된 순서대로 메뉴 출력
-for original_index, menu in sorted_menus:
+for i, menu in enumerate(menus):
 
-    # 메뉴 이름, 좋아요 버튼, 싫어요 버튼 배치
     col1, col2, col3 = st.columns([3, 1, 1])
 
     with col1:
@@ -61,7 +48,7 @@ for original_index, menu in sorted_menus:
         # 좋아요 버튼
         if st.button(
             f"❤️ {st.session_state.votes[menu]['like']}",
-            key=f"like_{original_index}",
+            key=f"like_{i}",
             use_container_width=True
         ):
             st.session_state.votes[menu]["like"] += 1
@@ -71,7 +58,7 @@ for original_index, menu in sorted_menus:
         # 싫어요 버튼
         if st.button(
             f"💔 {st.session_state.votes[menu]['dislike']}",
-            key=f"dislike_{original_index}",
+            key=f"dislike_{i}",
             use_container_width=True
         ):
             st.session_state.votes[menu]["dislike"] += 1
@@ -79,12 +66,11 @@ for original_index, menu in sorted_menus:
 
 st.divider()
 
-# 인기 메뉴 확인
+# 좋아요가 가장 많은 메뉴 표시
 st.subheader("🏆 오늘의 인기 메뉴")
 
 max_likes = max(
-    st.session_state.votes[menu]["like"]
-    for menu in menus
+    st.session_state.votes[m]["like"] for m in menus
 )
 
 if max_likes == 0:
@@ -94,11 +80,31 @@ else:
         if st.session_state.votes[menu]["like"] == max_likes:
             st.write(
                 f"❤️ {menu} "
-                f"({st.session_state.votes[menu]['like']}표)"
+                f"({max_likes}표)"
             )
 
-# 투표 현황
 st.divider()
+
+# 싫어요가 가장 많은 메뉴 표시
+st.subheader("💔 오늘의 비인기 메뉴")
+
+max_dislikes = max(
+    st.session_state.votes[m]["dislike"] for m in menus
+)
+
+if max_dislikes == 0:
+    st.write("아직 싫어요를 받은 메뉴가 없어요!")
+else:
+    for menu in menus:
+        if st.session_state.votes[menu]["dislike"] == max_dislikes:
+            st.write(
+                f"💔 {menu} "
+                f"({max_dislikes}표)"
+            )
+
+st.divider()
+
+# 전체 투표 현황
 st.subheader("📊 전체 투표 현황")
 
 for menu in menus:
@@ -106,7 +112,4 @@ for menu in menus:
     dislike = st.session_state.votes[menu]["dislike"]
 
     st.write(f"**{menu}**")
-    st.write(f"❤️ 좋아요 {like}개  |  💔 싫어요 {dislike}개")
-
-    for menu in popular_menus:
-        st.write(f"🏆 {menu} - ❤️ {max_hearts}")
+    st.write(f"❤️ 좋아요 {like}개 | 💔 싫어요 {dislike}개")
