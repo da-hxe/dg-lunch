@@ -2,390 +2,651 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>당곡고등학교 오늘의 급식</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DANGGOK DINER</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Nanum+Myeongjo:wght@400;700;800&display=swap');
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: "Pretendard", "Noto Sans KR", sans-serif;
-      background: #f5f3ef;
-      color: #292923;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 24px;
-    }
+:root {
+  --wine: #481d20;
+  --dark: #211413;
+  --wood: #38231d;
+  --cream: #e8d5ae;
+  --gold: #b28b51;
+  --red: #783b34;
+}
 
-    .container {
-      width: 100%;
-      max-width: 480px;
-    }
+* { box-sizing: border-box; }
 
-    .header {
-      margin-bottom: 24px;
-    }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--cream);
+  background: #211613;
+  font-family: 'Nanum Myeongjo', serif;
+  overflow-x: hidden;
+}
 
-    .school {
-      font-size: 13px;
-      color: #8b887f;
-      letter-spacing: 2px;
-      margin-bottom: 12px;
-    }
+/* 배경 레스토랑 */
 
-    h1 {
-      font-size: 32px;
-      margin: 0;
-      letter-spacing: -1.5px;
-    }
+.restaurant {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 15%, #81543a 0%, transparent 55%),
+    linear-gradient(180deg, #39211d 0%, #281816 65%, #17100e 100%);
+}
 
-    .subtitle {
-      color: #88857d;
-      font-size: 14px;
-      margin-top: 10px;
-    }
+/* 벽의 나무 패널 */
 
-    .card {
-      background: white;
-      border-radius: 20px;
-      padding: 26px;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.04);
-    }
+.restaurant::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 28%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 95px,
+      rgba(10,4,3,.35) 96px 100px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 115px,
+      rgba(0,0,0,.35) 116px 120px
+    ),
+    linear-gradient(90deg,#271512,#563327,#352019);
+  border-bottom: 15px solid #17100e;
+  box-shadow: inset 0 -20px 30px #130d0c;
+}
 
-    .date-area {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 22px;
-      gap: 12px;
-    }
+/* 바닥 */
 
-    .date-label {
-      font-size: 14px;
-      font-weight: 700;
-    }
+.floor {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 29%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 95px,
+      rgba(0,0,0,.4) 96px 100px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      #30201a 0 45px,
+      #473027 46px 50px
+    );
+  transform: perspective(300px) rotateX(5deg);
+  box-shadow: inset 0 20px 35px #140c0b;
+}
 
-    input[type="date"] {
-      border: 1px solid #e5e2db;
-      border-radius: 9px;
-      padding: 10px;
-      font-family: inherit;
-      font-size: 14px;
-      color: #333;
-      background: #fff;
-      cursor: pointer;
-    }
+/* 조명 */
 
-    .meal-header {
-      border-top: 1px solid #eeeae3;
-      padding-top: 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+.lamp {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 300px;
+  height: 350px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse,rgba(221,166,92,.2),transparent 70%);
+  pointer-events: none;
+}
 
-    .meal-title {
-      font-size: 20px;
-      font-weight: 800;
-    }
+.lamp::before {
+  content: "";
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  width: 3px;
+  height: 75px;
+  background: #17100e;
+}
 
-    .meal-tag {
-      background: #e9eee4;
-      color: #65745a;
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 700;
-    }
+.lamp::after {
+  content: "";
+  position: absolute;
+  top: 95px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 95px;
+  height: 38px;
+  border-radius: 50% 50% 8px 8px;
+  background: #b18a53;
+  box-shadow: 0 10px 40px #bd8b4e, 0 0 70px #a76a36;
+}
 
-    .menu {
-      margin-top: 22px;
-      min-height: 150px;
-    }
+/* 메인 콘텐츠 */
 
-    .menu-item {
-      padding: 11px 0;
-      border-bottom: 1px solid #f1efe9;
-      font-size: 16px;
-      font-weight: 500;
-    }
+.content {
+  position: relative;
+  z-index: 2;
+  width: min(1100px, 94%);
+  margin: auto;
+  padding: 45px 0 60px;
+}
 
-    .menu-item:last-child {
-      border-bottom: none;
-    }
+.top {
+  text-align: center;
+  margin-bottom: 38px;
+  text-shadow: 3px 3px #21100f;
+}
 
-    .calorie {
-      background: #f8f7f3;
-      border-radius: 12px;
-      padding: 16px;
-      margin-top: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+.top .small {
+  font-family: 'Special Elite', serif;
+  color: #c19a61;
+  letter-spacing: 5px;
+  font-size: 13px;
+}
 
-    .calorie-label {
-      color: #88857d;
-      font-size: 13px;
-    }
+.top h1 {
+  font-family: 'Special Elite', serif;
+  font-size: clamp(38px, 7vw, 66px);
+  margin: 12px 0;
+  color: #e7d2a9;
+  letter-spacing: 3px;
+}
 
-    .calorie-value {
-      font-size: 18px;
-      font-weight: 800;
-      color: #65745a;
-    }
+.top p {
+  color: #c6a98b;
+  font-size: 14px;
+}
 
-    .message {
-      min-height: 150px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      color: #99958b;
-      gap: 12px;
-      line-height: 1.7;
-    }
+/* 메인 레이아웃 */
 
-    .message-icon {
-      font-size: 34px;
-    }
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 330px;
+  gap: 30px;
+  align-items: end;
+}
 
-    .footer {
-      text-align: center;
-      color: #aaa69d;
-      font-size: 12px;
-      margin-top: 20px;
-      line-height: 1.8;
-    }
+/* 메뉴판 */
 
-    .loading {
-      color: #99958b;
-      text-align: center;
-      padding: 55px 0;
-    }
+.menu-board {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(0,0,0,.08) 0 2px,
+      transparent 2px 6px
+    ),
+    #39241c;
+  border: 10px solid #211411;
+  outline: 2px solid #9b7444;
+  padding: 28px;
+  box-shadow:
+    0 15px 35px rgba(0,0,0,.6),
+    inset 0 0 20px rgba(0,0,0,.5);
+  position: relative;
+}
 
-    .error {
-      color: #bd6458;
-    }
+.menu-board::before {
+  content: "TODAY'S SPECIAL";
+  display: block;
+  text-align: center;
+  font-family: 'Special Elite', serif;
+  letter-spacing: 4px;
+  font-size: 13px;
+  color: var(--gold);
+  margin-bottom: 15px;
+}
 
-    @media (max-width: 400px) {
-      h1 {
-        font-size: 27px;
-      }
+.board-title {
+  text-align: center;
+  font-size: 30px;
+  color: var(--cream);
+  border-bottom: 1px dashed #94734c;
+  padding-bottom: 20px;
+}
 
-      .card {
-        padding: 20px;
-      }
+.date-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 22px 0;
+}
 
-      .date-area {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-    }
-  </style>
+.date-area label {
+  font-size: 14px;
+  color: #c4a77d;
+}
+
+input[type="date"] {
+  background: #211613;
+  color: var(--cream);
+  border: 1px solid #98734b;
+  padding: 10px;
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.meal-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #806044;
+  padding-bottom: 12px;
+}
+
+.meal-heading h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.meal-tag {
+  font-family: 'Special Elite', serif;
+  color: #d6b57e;
+  border: 1px solid #98734b;
+  padding: 5px 12px;
+  font-size: 12px;
+}
+
+#result {
+  min-height: 220px;
+}
+
+.menu {
+  padding-top: 14px;
+}
+
+.menu-item {
+  padding: 11px 5px;
+  border-bottom: 1px dotted #76573e;
+  font-size: 16px;
+  color: #e4d0aa;
+}
+
+.calorie {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px;
+  margin-top: 20px;
+  background: rgba(0,0,0,.25);
+  border: 1px solid #806044;
+}
+
+.calorie-value {
+  color: #d6b57e;
+  font-weight: bold;
+}
+
+.message {
+  text-align: center;
+  padding: 65px 10px;
+  line-height: 2;
+  color: #c7ad8b;
+}
+
+.loading {
+  text-align: center;
+  padding: 65px 10px;
+  color: #c7ad8b;
+}
+
+.error { color: #df8980; }
+
+/* 종업원 영역 */
+
+.waiter {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  min-height: 390px;
+  position: relative;
+}
+
+.waiter-caption {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-family: 'Special Elite', serif;
+  color: #b89566;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* SVG 픽셀 캐릭터 */
+.character {
+  width: 100%;
+  max-width: 310px;
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(12px 15px 5px rgba(0,0,0,.6));
+  animation: idle 3s ease-in-out infinite;
+}
+
+@keyframes idle {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* 하단 */
+
+.bottom-note {
+  text-align: center;
+  margin-top: 45px;
+  font-family: 'Special Elite', serif;
+  color: #94795a;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* 화면 효과 */
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: .12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  background: radial-gradient(ellipse,transparent 45%,rgba(0,0,0,.55) 100%);
+}
+
+@media(max-width:750px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .waiter {
+    min-height: 280px;
+  }
+
+  .character {
+    max-width: 230px;
+  }
+
+  .waiter-caption {
+    right: 10%;
+  }
+
+  .menu-board {
+    padding: 20px;
+  }
+}
+</style>
 </head>
 
 <body>
-  <main class="container">
 
-    <header class="header">
-      <div class="school">DANGGOK HIGH SCHOOL</div>
-      <h1>오늘의 급식 🍽️</h1>
-      <p class="subtitle">
-        당곡고등학교의 점심 메뉴를 확인해 보세요.
-      </p>
+<div class="restaurant">
+  <div class="lamp"></div>
+  <div class="floor"></div>
+
+  <main class="content">
+
+    <header class="top">
+      <div class="small">EST. 1987 · DANGGOK HIGH SCHOOL</div>
+      <h1>DANGGOK DINER</h1>
+      <p>WELCOME. TAKE A SEAT.</p>
     </header>
 
-    <section class="card">
+    <div class="main-layout">
 
-      <div class="date-area">
-        <span class="date-label">📅 날짜 선택</span>
-        <input type="date" id="datePicker">
-      </div>
+      <!-- 급식 메뉴판 -->
+      <section class="menu-board">
 
-      <div class="meal-header">
-        <div class="meal-title">Lunch</div>
-        <div class="meal-tag">중식</div>
-      </div>
+        <div class="board-title">오늘의 메뉴</div>
 
-      <div id="result">
-        <div class="loading">급식 정보를 불러오는 중...</div>
-      </div>
+        <div class="date-area">
+          <label for="datePicker">SELECT YOUR DATE</label>
+          <input type="date" id="datePicker">
+        </div>
 
-    </section>
+        <div class="meal-heading">
+          <h2>Lunch Menu</h2>
+          <span class="meal-tag">NO. 02 · LUNCH</span>
+        </div>
 
-    <footer class="footer">
-      제공: 나이스 교육정보 개방 포털<br>
-      당곡고등학교 급식 정보
+        <div id="result">
+          <div class="loading">주방에서 메뉴를 준비하고 있습니다...</div>
+        </div>
+
+      </section>
+
+      <!-- 종업원 캐릭터 -->
+      <aside class="waiter">
+
+        <div class="waiter-caption">YOUR WAITER</div>
+
+        <svg class="character"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 220 330"
+          shape-rendering="crispEdges">
+
+          <!-- 그림자 -->
+          <ellipse cx="110" cy="314" rx="65" ry="9"
+            fill="#100b09" opacity=".6"/>
+
+          <!-- 다리 -->
+          <rect x="72" y="247" width="30" height="55" fill="#25252b"/>
+          <rect x="119" y="247" width="30" height="55" fill="#25252b"/>
+          <rect x="65" y="293" width="43" height="18" fill="#171414"/>
+          <rect x="116" y="293" width="43" height="18" fill="#171414"/>
+
+          <!-- 몸통 -->
+          <rect x="65" y="143" width="95" height="111" fill="#292326"/>
+          <rect x="78" y="151" width="68" height="90" fill="#e2d3bd"/>
+          <rect x="65" y="143" width="95" height="15" fill="#3b2525"/>
+
+          <!-- 조끼 -->
+          <path d="M87 155 H138 L150 245 H76 Z" fill="#4a2827"/>
+          <rect x="106" y="164" width="7" height="7" fill="#c7a56b"/>
+          <rect x="106" y="186" width="7" height="7" fill="#c7a56b"/>
+          <rect x="106" y="208" width="7" height="7" fill="#c7a56b"/>
+
+          <!-- 목 -->
+          <rect x="96" y="126" width="34" height="28" fill="#c78d68"/>
+
+          <!-- 얼굴 -->
+          <rect x="78" y="46" width="75" height="84" fill="#d9a27c"/>
+          <rect x="70" y="59" width="8" height="50" fill="#d9a27c"/>
+          <rect x="153" y="59" width="8" height="50" fill="#d9a27c"/>
+
+          <!-- 머리카락 -->
+          <path d="M76 72 V39 H88 V25 H140 V37 H155 V72 H145 V53 H87 V72 Z"
+            fill="#30201c"/>
+          <rect x="87" y="19" width="52" height="12" fill="#30201c"/>
+          <rect x="75" y="42" width="12" height="18" fill="#30201c"/>
+          <rect x="145" y="42" width="12" height="18" fill="#30201c"/>
+
+          <!-- 눈 -->
+          <rect x="94" y="79" width="9" height="12" fill="#211815"/>
+          <rect x="130" y="79" width="9" height="12" fill="#211815"/>
+
+          <!-- 눈썹 -->
+          <rect x="92" y="72" width="15" height="4" fill="#4b2920"/>
+          <rect x="127" y="72" width="15" height="4" fill="#4b2920"/>
+
+          <!-- 웃는 입 -->
+          <rect x="104" y="103" width="25" height="5" fill="#8d4139"/>
+          <rect x="98" y="98" width="6" height="5" fill="#8d4139"/>
+          <rect x="129" y="98" width="6" height="5" fill="#8d4139"/>
+          <rect x="105" y="98" width="23" height="5" fill="#f0d9c0"/>
+
+          <!-- 왼팔 -->
+          <rect x="46" y="155" width="25" height="68" fill="#e2d3bd"/>
+          <rect x="43" y="215" width="30" height="17" fill="#c78d68"/>
+
+          <!-- 오른팔 -->
+          <rect x="151" y="153" width="26" height="63" fill="#e2d3bd"/>
+          <rect x="163" y="208" width="25" height="17" fill="#c78d68"/>
+
+          <!-- 쟁반 -->
+          <rect x="142" y="183" width="69" height="10" fill="#9b7749"/>
+          <rect x="149" y="175" width="55" height="8" fill="#d1b17d"/>
+          <rect x="157" y="169" width="30" height="7" fill="#c9b08c"/>
+
+          <!-- 접시 위 음식 -->
+          <rect x="165" y="159" width="18" height="9" fill="#9b4935"/>
+          <rect x="171" y="153" width="10" height="7" fill="#c99a54"/>
+          <rect x="185" y="161" width="9" height="7" fill="#6e783f"/>
+
+          <!-- 앞치마 -->
+          <rect x="77" y="225" width="70" height="27" fill="#b9a78a"/>
+          <rect x="77" y="225" width="70" height="5" fill="#d2c2a5"/>
+
+          <!-- 픽셀 하이라이트 -->
+          <rect x="88" y="58" width="12" height="5" fill="#e7b795" opacity=".5"/>
+          <rect x="84" y="164" width="7" height="30" fill="#fff" opacity=".12"/>
+
+        </svg>
+      </aside>
+
+    </div>
+
+    <footer class="bottom-note">
+      THANK YOU FOR VISITING · PLEASE ENJOY YOUR MEAL
     </footer>
 
   </main>
+</div>
 
-  <script>
-    // 학교 정보
-    const API_URL =
-      "https://open.neis.go.kr/hub/mealServiceDietInfo";
+<div class="grain"></div>
+<div class="vignette"></div>
 
-    const SCHOOL_CODE = "B10";
-    const SCHOOL_ID = "7010073";
+<script>
+const API_URL =
+  "https://open.neis.go.kr/hub/mealServiceDietInfo";
 
-    const datePicker = document.getElementById("datePicker");
-    const result = document.getElementById("result");
+const SCHOOL_CODE = "B10";
+const SCHOOL_ID = "7010073";
 
-    // 한국 시간 기준 오늘 날짜
-    function getKoreanToday() {
-      const parts = new Intl.DateTimeFormat("en", {
-        timeZone: "Asia/Seoul",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit"
-      }).formatToParts(new Date());
+const datePicker = document.getElementById("datePicker");
+const result = document.getElementById("result");
 
-      const get = type =>
-        parts.find(part => part.type === type).value;
+function getKoreanToday() {
+  const parts = new Intl.DateTimeFormat("en", {
+    timeZone: "Asia/Seoul",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date());
 
-      return `${get("year")}-${get("month")}-${get("day")}`;
+  const get = type =>
+    parts.find(p => p.type === type).value;
+
+  return `${get("year")}-${get("month")}-${get("day")}`;
+}
+
+function cleanMenu(menu) {
+  return menu
+    .replace(/<br\s*\/?>/gi, "\n")
+    .split("\n")
+    .map(item =>
+      item.replace(/\s*\(\s*\d+(?:\.\d+)*\s*\)/g, "").trim()
+    )
+    .filter(item => item.length > 0);
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function showNoMeal() {
+  result.innerHTML = `
+    <div class="message">
+      <div style="font-size:30px">🍂</div>
+      <strong>오늘은 영업하지 않습니다.</strong>
+      <div>해당 날짜에는 점심 급식이 없습니다.</div>
+    </div>
+  `;
+}
+
+function showMeal(meal) {
+  const menus = cleanMenu(meal.DDISH_NM || "");
+
+  if (!menus.length) {
+    showNoMeal();
+    return;
+  }
+
+  result.innerHTML = `
+    <div class="menu">
+      ${menus.map(menu =>
+        `<div class="menu-item">✦ ${escapeHTML(menu)}</div>`
+      ).join("")}
+    </div>
+
+    <div class="calorie">
+      <span> TOTAL CALORIES </span>
+      <span class="calorie-value">
+        ${escapeHTML(meal.CAL_INFO || "정보 없음")}
+      </span>
+    </div>
+  `;
+}
+
+async function loadMeal(date) {
+  result.innerHTML =
+    '<div class="loading">주방에서 메뉴를 준비하고 있습니다...</div>';
+
+  const params = new URLSearchParams({
+    Type: "json",
+    ATPT_OFCDC_SC_CODE: SCHOOL_CODE,
+    SD_SCHUL_CODE: SCHOOL_ID,
+    MMEAL_SC_CODE: "2",
+    MLSV_YMD: date.replaceAll("-", "")
+  });
+
+  try {
+    const response = await fetch(
+      `${API_URL}?${params.toString()}`
+    );
+
+    if (!response.ok) throw new Error("서버 오류");
+
+    const data = await response.json();
+    const rows = data.mealServiceDietInfo?.[1]?.row;
+
+    if (!rows || !rows.length) {
+      showNoMeal();
+      return;
     }
 
-    // 날짜 형식 변경: YYYY-MM-DD -> YYYYMMDD
-    function formatDate(date) {
-      return date.replaceAll("-", "");
-    }
+    showMeal(rows[0]);
 
-    // 알레르기 번호 제거
-    function cleanMenu(menu) {
-      return menu
-        .replace(/<br\s*\/?>/gi, "\n")
-        .split("\n")
-        .map(item =>
-          item.replace(/\s*\(\s*\d+(?:\.\d+)*\s*\)/g, "").trim()
-        )
-        .filter(item => item.length > 0);
-    }
+  } catch (error) {
+    console.error(error);
 
-    // 급식 정보 조회
-    async function loadMeal(date) {
-      result.innerHTML =
-        '<div class="loading">급식 정보를 불러오는 중...</div>';
+    result.innerHTML = `
+      <div class="message error">
+        <div style="font-size:30px">⚠</div>
+        메뉴를 불러오지 못했습니다.<br>
+        잠시 후 다시 방문해 주세요.
+      </div>
+    `;
+  }
+}
 
-      const params = new URLSearchParams({
-        Type: "json",
-        ATPT_OFCDC_SC_CODE: SCHOOL_CODE,
-        SD_SCHUL_CODE: SCHOOL_ID,
-        MMEAL_SC_CODE: "2",
-        MLSV_YMD: formatDate(date)
-      });
+datePicker.addEventListener("change", () => {
+  if (datePicker.value) loadMeal(datePicker.value);
+});
 
-      try {
-        const response = await fetch(
-          `${API_URL}?${params.toString()}`
-        );
+const today = getKoreanToday();
+datePicker.value = today;
+loadMeal(today);
+</script>
 
-        if (!response.ok) {
-          throw new Error("서버 응답 오류");
-        }
-
-        const data = await response.json();
-
-        // 급식 데이터가 없는 경우
-        const mealData = data.mealServiceDietInfo;
-
-        if (!mealData || !mealData[1]?.row?.length) {
-          showNoMeal();
-          return;
-        }
-
-        const meal = mealData[1].row[0];
-
-        showMeal(meal);
-
-      } catch (error) {
-        console.error(error);
-
-        result.innerHTML = `
-          <div class="message error">
-            <div class="message-icon">⚠️</div>
-            <div>
-              급식 정보를 불러오지 못했어요.<br>
-              잠시 후 다시 시도해 주세요.
-            </div>
-          </div>
-        `;
-      }
-    }
-
-    // 급식 메뉴 표시
-    function showMeal(meal) {
-      const menus = cleanMenu(meal.DDISH_NM || "");
-
-      if (menus.length === 0) {
-        showNoMeal();
-        return;
-      }
-
-      const menuHTML = menus.map(menu => `
-        <div class="menu-item">${escapeHTML(menu)}</div>
-      `).join("");
-
-      result.innerHTML = `
-        <div class="menu">
-          ${menuHTML}
-        </div>
-
-        <div class="calorie">
-          <span class="calorie-label">총 열량</span>
-          <span class="calorie-value">
-            ${escapeHTML(meal.CAL_INFO || "정보 없음")}
-          </span>
-        </div>
-      `;
-    }
-
-    // 급식이 없는 날
-    function showNoMeal() {
-      result.innerHTML = `
-        <div class="message">
-          <div class="message-icon">🍃</div>
-          <div>
-            <strong>오늘은 급식이 없습니다.</strong><br>
-            해당 날짜의 점심 급식 정보가 없어요.
-          </div>
-        </div>
-      `;
-    }
-
-    // HTML 특수문자 처리
-    function escapeHTML(value) {
-      return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-      })[char]);
-    }
-
-    // 날짜 변경 이벤트
-    datePicker.addEventListener("change", () => {
-      if (datePicker.value) {
-        loadMeal(datePicker.value);
-      }
-    });
-
-    // 처음 실행: 한국 시간 기준 오늘 급식
-    const today = getKoreanToday();
-
-    datePicker.value = today;
-
-    loadMeal(today);
-
-  </script>
 </body>
 </html>
