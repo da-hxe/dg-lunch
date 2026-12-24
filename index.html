@@ -2,237 +2,498 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>두근두근 급식실</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>두근두근 급식실</title>
 
-  <style>
-    body {
-      font-family: system-ui, sans-serif;
-      max-width: 600px;
-      margin: 24px auto;
-      padding: 0 16px;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    .row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 0;
-      border-bottom: 1px solid #eee;
-    }
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: #211713;
+  color: #ead9b8;
+}
 
-    button {
-      font-size: 16px;
-      padding: 6px 14px;
-      border-radius: 8px;
-      border: 1px solid #ccc;
-      background: #fff;
-      cursor: pointer;
-    }
+/* ===== 레스토랑 전체 ===== */
 
-    button:disabled {
-      opacity: 0.5;
-      cursor: wait;
-    }
+.restaurant {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #251812;
+}
 
-    #info {
-      line-height: 1.6;
-    }
-  </style>
+/* 벽 */
+.wall {
+  position: absolute;
+  inset: 0 0 48% 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 95px,
+      #291710 96px 102px
+    ),
+    linear-gradient(
+      90deg,
+      #48251e,
+      #713c30,
+      #51271f
+    );
+  border-bottom: 12px solid #21130e;
+}
+
+/* 벽 장식 */
+.wall::after {
+  content: "";
+  position: absolute;
+  inset: 12% 5%;
+  border: 8px double #9a7444;
+  box-shadow: inset 0 0 0 5px #352018;
+  opacity: 0.55;
+}
+
+/* 바닥 */
+.floor {
+  position: absolute;
+  inset: 52% 0 0;
+  background-color: #38251b;
+  background-image:
+    linear-gradient(45deg, #211712 25%, transparent 25%),
+    linear-gradient(-45deg, #211712 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #211712 75%),
+    linear-gradient(-45deg, transparent 75%, #211712 75%);
+  background-size: 64px 64px;
+  background-position:
+    0 0,
+    0 32px,
+    32px -32px,
+    -32px 0;
+}
+
+/* 샹들리에 */
+.lamp {
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 90px;
+  background: #c18b43;
+  clip-path: polygon(35% 0, 65% 0, 100% 75%, 0 75%);
+  filter: drop-shadow(0 0 20px #e4a94c);
+  opacity: .9;
+}
+
+.lamp::after {
+  content: "";
+  position: absolute;
+  inset: 45% 35%;
+  background: #ffe0a0;
+}
+
+/* 테이블 */
+.table {
+  position: absolute;
+  width: 145px;
+  height: 75px;
+  background: #633725;
+  border: 8px solid #29150f;
+  box-shadow:
+    inset 0 0 0 3px #a16a3c,
+    8px 12px 0 #180e0a;
+  transform: perspective(300px) rotateX(12deg);
+}
+
+.table::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  top: 20px;
+  left: 53px;
+  background: #e0cba5;
+  border: 4px solid #382018;
+}
+
+/* 의자 */
+.chair {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  background: #633324;
+  border: 6px solid #24140e;
+  box-shadow: inset 0 0 0 3px #95613b;
+}
+
+/* 가구 배치 */
+.table-one {
+  top: 59%;
+  left: 12%;
+}
+
+.table-two {
+  top: 72%;
+  left: 65%;
+}
+
+.table-three {
+  top: 55%;
+  left: 76%;
+}
+
+.chair-one {
+  top: 65%;
+  left: 9%;
+}
+
+.chair-two {
+  top: 65%;
+  left: 26%;
+}
+
+.chair-three {
+  top: 79%;
+  left: 62%;
+}
+
+.chair-four {
+  top: 79%;
+  left: 80%;
+}
+
+/* ===== 메뉴 영역 ===== */
+
+.content {
+  position: relative;
+  z-index: 5;
+  width: min(600px, calc(100% - 32px));
+  margin: auto;
+  padding: 45px 0;
+}
+
+.menu-panel {
+  padding: 25px;
+  background: rgba(39, 22, 17, .96);
+  border: 5px double #a17b48;
+  box-shadow: 0 10px 30px #100907;
+}
+
+/* 제목 */
+h1 {
+  color: #d6b77c;
+  text-align: center;
+  letter-spacing: 4px;
+  text-shadow: 3px 3px #29130e;
+  font-size: 28px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #b99b72;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-top: -12px;
+  margin-bottom: 25px;
+}
+
+/* 안내 */
+#info {
+  color: #d6c19c;
+  text-align: center;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+/* 메뉴 */
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 5px;
+  border-bottom: 1px solid #76513a;
+  font-size: 15px;
+}
+
+.row span {
+  line-height: 1.5;
+}
+
+/* 하트 버튼 */
+button {
+  flex-shrink: 0;
+  color: #f0d7ae;
+  background: #69372c;
+  border: 2px solid #a17b48;
+  border-radius: 2px;
+  padding: 7px 13px;
+  cursor: pointer;
+  font-family: Georgia, serif;
+  transition: .2s;
+}
+
+button:hover {
+  background: #89503b;
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: wait;
+  transform: none;
+}
+
+/* 하단 장식 */
+.footer {
+  text-align: center;
+  color: #8e7255;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 25px;
+}
+
+/* 작은 화면 */
+@media (max-width: 480px) {
+  .content {
+    padding: 25px 0;
+  }
+
+  .menu-panel {
+    padding: 18px;
+  }
+
+  h1 {
+    font-size: 23px;
+  }
+
+  .table {
+    transform: scale(.7);
+  }
+}
+</style>
 </head>
 
 <body>
-  <h1>두근두근 급식실</h1>
-  <p id="info">오늘 메뉴를 불러오는 중…</p>
-  <div id="menus"></div>
 
-  <script>
-    // 구글 시트 웹 앱 주소
-    const SHEET_URL = "https://script.google.com/macros/s/AKfycbwZY_uh7vc384XM8Xlf3iuI4WdEJPG9DVbUYXpvCZeWEy0Oe22K4RogxdTWjMAM-XEZzA/exec";
+<div class="restaurant">
 
-    // 시트와 주고받는 함수 (원본 그대로 유지)
-    async function callSheet(values) {
-      const notice = document.getElementById("sheetNotice") || document.createElement("p");
-      notice.id = "sheetNotice";
-      notice.style = "color: #c00; background: #fff; position: sticky; top: 0; margin: 0;";
-      document.body.prepend(notice);
-      if (values.menu) { notice.textContent = ""; document.body.inert = true; }
-      let result;
-      try {
-        result = await (await fetch(SHEET_URL + "?" + new URLSearchParams(values))).json();
-      } catch (e) {
-        result = { ok: false, error: "시트에 연결하지 못했습니다. SHEET_URL과 웹 앱 권한(모든 사용자)을 확인하세요." };
-      }
-      if (values.menu) document.body.inert = false;
-      if (!result.ok) notice.textContent = "⚠️ " + result.error;
-      return { counts: {}, ...result };
+  <!-- 레스토랑 배경 -->
+  <div class="wall"></div>
+  <div class="lamp"></div>
+  <div class="floor"></div>
+
+  <!-- 테이블 -->
+  <div class="table table-one"></div>
+  <div class="table table-two"></div>
+  <div class="table table-three"></div>
+
+  <!-- 의자 -->
+  <div class="chair chair-one"></div>
+  <div class="chair chair-two"></div>
+  <div class="chair chair-three"></div>
+  <div class="chair chair-four"></div>
+
+  <!-- 급식 메뉴 -->
+  <main class="content">
+    <div class="menu-panel">
+
+      <h1>두근두근 급식실</h1>
+      <div class="subtitle">TODAY'S RESTAURANT</div>
+
+      <p id="info">오늘 메뉴를 불러오는 중…</p>
+
+      <div id="menus"></div>
+
+      <div class="footer">
+        PLEASE ENJOY YOUR MEAL
+      </div>
+
+    </div>
+  </main>
+
+</div>
+
+<script>
+  // 구글 시트 웹 앱 주소
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbwZY_uh7vc384XM8Xlf3iuI4WdEJPG9DVbUYXpvCZeWEy0Oe22K4RogxdTWjMAM-XEZzA/exec";
+
+  // 시트와 주고받는 함수 (원본 그대로)
+  async function callSheet(values) {
+    const notice = document.getElementById("sheetNotice") || document.createElement("p");
+    notice.id = "sheetNotice";
+    notice.style = "color: #c00; background: #fff; position: sticky; top: 0; margin: 0;";
+    document.body.prepend(notice);
+    if (values.menu) { notice.textContent = ""; document.body.inert = true; }
+    let result;
+    try {
+      result = await (await fetch(SHEET_URL + "?" + new URLSearchParams(values))).json();
+    } catch (e) {
+      result = { ok: false, error: "시트에 연결하지 못했습니다. SHEET_URL과 웹 앱 권한(모든 사용자)을 확인하세요." };
+    }
+    if (values.menu) document.body.inert = false;
+    if (!result.ok) notice.textContent = "⚠️ " + result.error;
+    return { counts: {}, ...result };
+  }
+
+  const NEIS = "https://open.neis.go.kr/hub/mealServiceDietInfo";
+  const DAY = 24 * 60 * 60 * 1000;
+
+  const ymd = date =>
+    date.toLocaleDateString("sv-SE", {
+      timeZone: "Asia/Seoul"
+    }).replaceAll("-", "");
+
+  // 급식 정보 가져오기
+  async function getMeal() {
+    for (let week = 0; week < 15; week++) {
+      const end = new Date(Date.now() - 7 * week * DAY);
+
+      const params = new URLSearchParams({
+        Type: "json",
+        ATPT_OFCDC_SC_CODE: "B10",
+        SD_SCHUL_CODE: "7010073",
+        MMEAL_SC_CODE: "2",
+        MLSV_FROM_YMD: ymd(new Date(end.getTime() - 6 * DAY)),
+        MLSV_TO_YMD: ymd(end)
+      });
+
+      const data = await (await fetch(NEIS + "?" + params)).json();
+
+      if (!data.mealServiceDietInfo) continue;
+
+      const row = data.mealServiceDietInfo[1].row.at(-1);
+
+      const menus = row.DDISH_NM
+        .split("<br/>")
+        .map(item =>
+          item.replace(/\([0-9.\s]*\)/g, "").trim()
+        )
+        .filter(item => item);
+
+      return {
+        day: row.MLSV_YMD,
+        menus: menus
+      };
     }
 
-    const NEIS = "https://open.neis.go.kr/hub/mealServiceDietInfo";
-    const DAY = 24 * 60 * 60 * 1000;
+    return null;
+  }
 
-    const ymd = date =>
-      date.toLocaleDateString("sv-SE", {
-        timeZone: "Asia/Seoul"
-      }).replaceAll("-", "");
+  // 날짜 안내
+  function label(day) {
+    const date =
+      `${Number(day.slice(4, 6))}월 ${Number(day.slice(6, 8))}일`;
 
-    // 급식 정보 불러오기
-    async function getMeal() {
-      for (let week = 0; week < 15; week++) {
-        const end = new Date(Date.now() - 7 * week * DAY);
+    return day === ymd(new Date())
+      ? `오늘(${date}) 점심입니다.`
+      : `오늘은 급식이 없어 최근 급식(${date})을 보여 줍니다.`;
+  }
 
-        const params = new URLSearchParams({
-          Type: "json",
-          ATPT_OFCDC_SC_CODE: "B10",
-          SD_SCHUL_CODE: "7010073",
-          MMEAL_SC_CODE: "2",
-          MLSV_FROM_YMD: ymd(new Date(end.getTime() - 6 * DAY)),
-          MLSV_TO_YMD: ymd(end)
-        });
+  // 하트 데이터
+  let hearts = {};
+  let currentDay = "";
+  let currentMenus = [];
 
-        const data = await (await fetch(NEIS + "?" + params)).json();
+  // 메뉴 그리기
+  function draw() {
+    const box = document.getElementById("menus");
+    box.innerHTML = "";
 
-        if (!data.mealServiceDietInfo) continue;
+    for (const menu of currentMenus) {
+      const row = document.createElement("div");
+      row.className = "row";
 
-        const row = data.mealServiceDietInfo[1].row.at(-1);
+      const name = document.createElement("span");
+      name.textContent = menu;
 
-        const menus = row.DDISH_NM
-          .split("<br/>")
-          .map(item =>
-            item.replace(/\([0-9.\s]*\)/g, "").trim()
-          )
-          .filter(item => item);
+      const button = document.createElement("button");
+      button.textContent = `❤️ ${hearts[menu] || 0}`;
 
-        return {
-          day: row.MLSV_YMD,
-          menus: menus
-        };
-      }
+      button.onclick = async () => {
+        button.disabled = true;
+        button.textContent = "저장 중…";
 
-      return null;
-    }
+        try {
+          // 하트 저장
+          const saveResult = await callSheet({
+            date: currentDay,
+            menu: menu
+          });
 
-    // 날짜 안내
-    function label(day) {
-      const date =
-        `${Number(day.slice(4, 6))}월 ${Number(day.slice(6, 8))}일`;
-
-      return day === ymd(new Date())
-        ? `오늘(${date}) 점심입니다.`
-        : `오늘은 급식이 없어 최근 급식(${date})을 보여 줍니다.`;
-    }
-
-    // 메뉴별 하트 수
-    let hearts = {};
-
-    // 현재 급식 날짜와 메뉴 저장
-    let currentDay = "";
-    let currentMenus = [];
-
-    // 메뉴 화면 그리기
-    function draw() {
-      const box = document.getElementById("menus");
-      box.innerHTML = "";
-
-      for (const menu of currentMenus) {
-        const row = document.createElement("div");
-        row.className = "row";
-
-        const name = document.createElement("span");
-        name.textContent = menu;
-
-        const button = document.createElement("button");
-
-        button.textContent = `❤️ ${hearts[menu] || 0}`;
-
-        // 하트 클릭 시 구글 시트에 저장
-        button.onclick = async () => {
-          button.disabled = true;
-          button.textContent = "저장 중…";
-
-          try {
-            // 1. 하트 저장
-            const saveResult = await callSheet({
-              date: currentDay,
-              menu: menu
-            });
-
-            if (!saveResult.ok) {
-              button.disabled = false;
-              button.textContent = `❤️ ${hearts[menu] || 0}`;
-              return;
-            }
-
-            // 2. 저장된 최신 하트 수 다시 읽기
-            const readResult = await callSheet({
-              date: currentDay
-            });
-
-            if (!readResult.ok) {
-              button.disabled = false;
-              button.textContent = `❤️ ${hearts[menu] || 0}`;
-              return;
-            }
-
-            // 3. 시트의 실제 하트 수 반영
-            hearts = readResult.counts || {};
-
-            draw();
-
-          } catch (error) {
+          if (!saveResult.ok) {
             button.disabled = false;
             button.textContent = `❤️ ${hearts[menu] || 0}`;
-            alert("하트를 저장하지 못했습니다. 다시 시도해 주세요.");
+            return;
           }
-        };
 
-        row.append(name, button);
-        box.append(row);
-      }
-    }
+          // 최신 하트 수 불러오기
+          const readResult = await callSheet({
+            date: currentDay
+          });
 
-    // 급식 정보와 시트 데이터 불러오기
-    async function start() {
-      const info = document.getElementById("info");
+          if (!readResult.ok) {
+            button.disabled = false;
+            button.textContent = `❤️ ${hearts[menu] || 0}`;
+            return;
+          }
 
-      try {
-        const meal = await getMeal();
+          hearts = readResult.counts || {};
+          draw();
 
-        if (!meal) {
-          info.textContent = "급식을 찾지 못했습니다.";
-          return;
+        } catch (error) {
+          button.disabled = false;
+          button.textContent = `❤️ ${hearts[menu] || 0}`;
+          alert("하트를 저장하지 못했습니다. 다시 시도해 주세요.");
         }
+      };
 
-        currentDay = meal.day;
-        currentMenus = meal.menus;
-
-        info.textContent =
-          label(meal.day) + " 좋아하는 메뉴에 하트를 눌러 주세요.";
-
-        // 구글 시트에서 기존 하트 수 읽기
-        const result = await callSheet({
-          date: currentDay
-        });
-
-        if (!result.ok) {
-          info.textContent += " (하트 정보를 불러오지 못했습니다.)";
-          return;
-        }
-
-        hearts = result.counts || {};
-
-        // 화면 표시
-        draw();
-
-      } catch (error) {
-        info.textContent =
-          "급식 정보를 불러오지 못했습니다. 잠시 뒤 새로고침하세요.";
-      }
+      row.append(name, button);
+      box.append(row);
     }
+  }
 
-    start();
-  </script>
+  // 시작
+  async function start() {
+    const info = document.getElementById("info");
+
+    try {
+      const meal = await getMeal();
+
+      if (!meal) {
+        info.textContent = "급식을 찾지 못했습니다.";
+        return;
+      }
+
+      currentDay = meal.day;
+      currentMenus = meal.menus;
+
+      info.textContent =
+        label(meal.day) + " 좋아하는 메뉴에 하트를 눌러 주세요.";
+
+      const result = await callSheet({
+        date: currentDay
+      });
+
+      if (!result.ok) {
+        info.textContent += " (하트 정보를 불러오지 못했습니다.)";
+        return;
+      }
+
+      hearts = result.counts || {};
+      draw();
+
+    } catch (error) {
+      info.textContent =
+        "급식 정보를 불러오지 못했습니다. 잠시 뒤 새로고침하세요.";
+    }
+  }
+
+  start();
+</script>
+
 </body>
 </html>
-
